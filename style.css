@@ -22,6 +22,9 @@ a { color:var(--green); text-decoration:none; }
 .projects { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:14px; }
 .card { min-height:210px; display:flex; flex-direction:column; padding:20px; border:1px solid var(--line); background:linear-gradient(145deg,#0c1712,#07100d); transition:.25s; }
 .card:hover { border-color:#36d87f; box-shadow:0 0 28px #1cd3701c; transform:translateY(-3px); }
+.game-card { border-color:#2c6b4b; background:linear-gradient(145deg,#10261a,#07100d); }
+.game-card .badge { background:#9affc0; }
+.game-card:hover { border-color:#8affb5; box-shadow:0 0 30px #36f38a33; }
 .card-top { display:flex; justify-content:space-between; gap:12px; align-items:start; }
 .card h3 { margin:0; font-size:17px; word-break:break-word; } .card h3 a:hover { text-decoration:underline; }
 .badge { color:#06100a; background:var(--green); padding:3px 7px; font-size:10px; white-space:nowrap; }

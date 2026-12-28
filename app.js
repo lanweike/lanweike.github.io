@@ -35,7 +35,7 @@ function card(repo, summary, game = false) {
   const href = game ? gameURL(repo) : repo.html_url;
   const safeHref = escapeHTML(href);
   const action = game ? 'PLAY // OPEN GAME' : `★ ${repo.stargazers_count}`;
-  return `<article class="card ${game ? 'game-card' : ''}"><div class="card-top"><h3><a href="${safeHref}" target="_blank" rel="noreferrer">${name}</a></h3><span class="badge">${lang}</span></div><p class="description">${escapeHTML(summary)}</p><div class="meta"><span>${action}</span><span>updated ${updated}</span></div></article>`;
+  return `<a class="card ${game ? 'game-card' : ''}" href="${safeHref}" target="_blank" rel="noreferrer"><div class="card-top"><h3>${name}</h3><span class="badge">${lang}</span></div><p class="description">${escapeHTML(summary)}</p><div class="meta"><span>${action}</span><span>updated ${updated}</span></div></a>`;
 }
 async function load() {
   try {

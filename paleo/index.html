@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PALEO · 古地球观测台</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="stars"></div>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">◉</span><div><strong>PALEO</strong><small>古地球观测台</small></div></div>
+    <div class="status"><span class="pulse"></span><span id="statusText">正在载入地球纹理</span></div>
+  </header>
+
+  <main>
+    <section class="hero-copy">
+      <p class="eyebrow">DEEP TIME EXPLORER</p>
+      <h1>从宇宙中<br><em>看见大陆漂移</em></h1>
+      <p class="intro">拖动地球，观察板块在深时中的位置。输入年代，回到你想探索的地质瞬间。</p>
+    </section>
+
+    <div id="globeStage" aria-label="可拖动的古地球">
+      <canvas id="globeCanvas"></canvas>
+      <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+      <div class="drag-tip">拖动旋转 · 滚轮缩放</div>
+    </div>
+
+    <aside class="control-panel">
+      <div class="panel-kicker">TIME NAVIGATOR</div>
+      <label for="modelSelect">重建模型</label>
+      <select id="modelSelect">
+        <option value="paleomap">Pannotia / PALEOMAP v19o + PaleoCoastlines v7.3</option>
+        <option value="merdith">Merdith 深时模型</option>
+        <option value="muller">Müller 2019 显生宙模型</option>
+      </select>
+      <label for="maInput">地质年代 <span>(Ma 前)</span></label>
+      <div class="input-row"><input id="maInput" type="number" min="0" max="750" step="1" value="0" /><button id="goButton">定位</button></div>
+      <input id="timeline" type="range" min="0" max="750" step="1" value="0" />
+      <div class="range-labels"><span>现在</span><span id="maxLabel">750 Ma</span></div>
+      <div class="readout"><div><span>当前时刻</span><strong id="timeReadout">0 Ma</strong></div><div><span>陆地面积</span><strong id="landReadout">—</strong></div><div><span>海洋面积</span><strong id="oceanReadout">—</strong></div><div class="ice-readout"><span>冰期状态</span><strong id="iceReadout">—</strong></div></div>
+      <p class="hint">输入数值后按“定位”，或拖动下方时间轴。地球表面可向任意方向旋转。</p>
+    </aside>
+
+    <div class="corner-note">VECTOR RECONSTRUCTION<br><span>EARTHBYTE · PALEOMAP</span></div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="app.js?v=20270101-3"></script>
+</body>
+</html>
